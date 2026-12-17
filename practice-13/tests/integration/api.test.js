@@ -168,6 +168,7 @@ test('SQLSTATE внешнего ключа и соединения перево�
       assert.equal(answer.response.status, status);
       assert.equal(answer.body.error.code, expected);
       assert.doesNotMatch(JSON.stringify(answer.body), /private driver data/);
+      assert.equal(JSON.stringify(answer.body).includes(code), false);
     });
   }
 });

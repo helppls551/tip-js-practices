@@ -1,10 +1,5 @@
-node_modules/
-coverage/
-.env
-.git/
-.github/
-tests/
-docs/
-examples/
-tools/
-*.log
+*
+!package.json
+!package-lock.json
+!src/
+!src/**

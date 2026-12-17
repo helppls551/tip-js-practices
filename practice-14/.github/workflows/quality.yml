@@ -34,4 +34,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run release:check
-      - run: docker build --tag tip-pr14:${{ github.sha }} .
+      - name: Build the release image
+        run: docker build --tag tip-pr14:${{ github.sha }} --tag tip-pr14:1.0.0 .
+      - name: Run the image with PostgreSQL
+        run: |
+          export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
+          trap 'docker compose down' EXIT
+          docker compose up --no-build --pull never --wait --wait-timeout 120
+          docker compose ps
+          npm run smoke

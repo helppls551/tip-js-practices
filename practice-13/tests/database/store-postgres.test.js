@@ -3,7 +3,7 @@ import test from 'node:test';
 import { createPool } from '../../src/db.js';
 import { createPostgresStore } from '../../src/store.js';
 
-test('store выполняет CRUD в отдельной учебной базе PostgreSQL', async () => {
+test('PostgreSQL: CRUD, COMMIT и восстановление seed', async () => {
   const connectionString = process.env.DATABASE_URL?.trim();
   assert.ok(connectionString, 'Для test:db требуется локальный DATABASE_URL.');
 
